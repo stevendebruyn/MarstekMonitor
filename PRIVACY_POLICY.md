@@ -8,7 +8,7 @@ We wrote this policy in plain language on purpose. If anything is unclear, conta
 
 ---
 
-## Summary (TL;DR)
+## Summary
 
 - MarstekMonitor does **not** create user accounts, does **not** use analytics or advertising SDKs, does **not** track you across apps or websites, and does **not** sell or share your data with third parties for advertising purposes.
 - All of your device settings (battery IP addresses, dashboard preferences, etc.) are stored **locally on your Mac only**, using Apple's standard `UserDefaults` storage. We never receive a copy of this data.
