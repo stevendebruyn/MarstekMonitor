@@ -1,454 +1,328 @@
-================================================================================
- Marstek Monitor — Installation & User Guide
-================================================================================
+# Marstek Monitor — Installation & User Guide
 
- Platform:  macOS 14 (Sonoma) or later — Apple Silicon and Intel
+**Platform:** macOS 14 (Sonoma) or later — Apple Silicon and Intel
 
-================================================================================
- QUICK START — READ THIS FIRST
-================================================================================
+---
 
-Marstek Monitor is not downloaded from the Mac App Store. Because of this,
-macOS may block the app from opening. This is a standard macOS security
-feature — not a problem with the app itself.
+## Quick Start
 
-Follow these steps and you will be up and running in under two minutes:
+**Marstek Monitor is available on the Mac App Store.** After installation, the app appears as a battery icon in your menu bar.
 
-  Step 1 — Drag MarstekMonitor.app to your Applications folder.
+### First Run: Enable the Marstek Local API
 
-  Step 2 — Double-click the "RunMarstekMonitor.webloc" icon in this window.
-           You will be able to download and install a shortcut that automatically  
-           removes the macOS security restriction for this app.
-           Give it script rights if it asks for it.
+Before the app can connect to your batteries, you must enable the local API on each device:
 
-  Step 3 — Open MarstekMonitor from your Applications folder.
-           A battery icon will appear in your menu bar.
-
-That is all.
-
---------------------------------------------------------------------------------
- QUICK FIX — If the app still won't open
---------------------------------------------------------------------------------
-
-  1. Open Terminal.
-     (Press CMD + Space, type Terminal, press Enter.)
-  2. Copy and paste this command and press Enter:
-
-         xattr -cr /Applications/MarstekMonitor.app
-
-  3. You will not see any output. That is normal — it means it worked.
-  4. Open MarstekMonitor from your Applications folder as usual.
-
-================================================================================
- BEFORE YOU START — ENABLE THE LOCAL API
-================================================================================
-
-Marstek Monitor communicates directly with your battery over your local
-network using the Marstek API. This API must be enabled first.
-
-  1. Open the Marstek app on your phone.
-  2. Go to Settings.
-  3. Enable the local API option.
-  4. Leave the port at the default value of 30000.
+1. Open the **Marstek app** on your phone
+2. Go to **Settings**
+3. Enable the **local API** option
+4. Leave the port at the default value of **30000**
 
 You only need to do this once per battery.
 
-================================================================================
- ADDING YOUR FIRST BATTERY
-================================================================================
-
-  1. Click the battery icon in the menu bar to open the dashboard.
-  2. Click the + button in the top right corner.
-  3. Click "Scan Network" to automatically search for Marstek devices
-     on your network. This takes a few seconds.
-  4. If a device is found, click it to select it. The name will be filled
-     in automatically.
-  5. Click Add.
-
-If you prefer to add a device manually, enter the name and IP address
-directly in the text fields instead of using the scan.
-
---------------------------------------------------------------------------------
- IMPORTANT — STATIC IP ADDRESSES
---------------------------------------------------------------------------------
-
- The app connects to your batteries using their IP address. If your router
- assigns IP addresses dynamically (which is the default for most routers),
- the address of your battery may change after a restart or power cut.
- If this happens, the app will show the battery as offline.
-
- We strongly recommend assigning a fixed (static) IP address to each battery
- in your router settings. The exact steps depend on your router brand, but
- the option is usually found under "DHCP reservations" or "Static leases."
-
- If the IP does change, you can update it in the app by clicking the pencil
- icon on the battery card.
-
-================================================================================
- FEATURES — QUICK OVERVIEW
-================================================================================
-
-Marstek Monitor lives in your menu bar. The battery icon changes colour
-to reflect the average state of charge across all your batteries:
-
-  Red    — below 35%
-  Orange — 35% to 60%
-  Yellow — 60% to 85%
-  Green  — 85% and above
-
-Click the icon to open the dashboard. The dashboard has five tabs:
-
-  Batteries     — Live SOC and power per device. Combined totals if you
-                  have more than one battery.
-  Grid Flow     — Real-time energy flow, meter readings, and import/export
-                  chart. Phase detail optional.
-  PV Solar      — Live solar output per string. Optional tab.
-  Weather       — Solar forecast for today and tomorrow.
-  Info          — Device details, firmware version, temperature.
-
-================================================================================
- FEATURES — DETAILED
-================================================================================
-
---------------------------------------------------------------------------------
- BATTERIES TAB
---------------------------------------------------------------------------------
-
-This is the default tab. Each battery card shows:
-
-  - Device name and IP address
-  - Operating mode (e.g. Auto, AI)
-  - State of charge as a percentage and a progress bar
-  - Current status: Charging (green), Discharging (yellow) or Standby (white)
-  - Current power in Watts
-  - Online indicator: green dot = reachable, red dot = offline
-
-If you have more than one battery, a totals bar appears at the bottom:
-
-  - Combined average state of charge (%)
-  - Combined power and direction (charging / discharging / standby)
-  - Total installed capacity in Wh
-  - Total remaining capacity in Wh
-
-The data refreshes automatically while this tab is open.
-
-You can reorder your batteries by clicking the arrow button (top right)
-and using the chevron buttons on each card.
-
---------------------------------------------------------------------------------
- GRID FLOW TAB
---------------------------------------------------------------------------------
-
-The Grid Flow tab gives you a complete picture of how energy moves between
-your home, your battery, and the electricity grid.
-
-  ENERGY FLOW DIAGRAM
-  -------------------
-  An animated real-time diagram shows the live power flows between your
-  solar panels, battery, home, and the grid. Arrows animate in the direction
-  energy is actually moving, so you can see at a glance whether you are
-  importing, exporting, or self-consuming.
-
-  GRID POWER
-  ----------
-  The current grid power is displayed prominently:
-
-    Positive value (orange)  — you are consuming power from the grid
-    Negative value (green)   — you are exporting power to the grid
-    Zero (white)             — the grid is balanced
-
-  You can toggle between Watts and kilowatts using the gauge button (top right).
-
-  If you have a three-phase connection and your device supports it, you can
-  enable phase detail in Settings to see Phase A, B and C separately.
-  On a single-phase connection, only Phase A will show a value.
-
-  Phase detail is only available when the operating mode is set to Auto or AI.
-
-  ENERGY METERS
-  -------------
-  Below the flow diagram, three meter panels track your cumulative energy
-  consumption over time:
-
-    Today     — energy consumed from and exported to the grid today
-    This week — totals for the current week
-    This month — totals for the current month
-
-  Each meter shows:
-    - Grid import (kWh consumed from the grid)
-    - Grid export (kWh sent back to the grid)
-    - Standby power (estimated idle consumption of your home when no
-      large appliances are running, calculated automatically)
-
-  The standby power figure helps you understand your base load — the minimum
-  energy your home consumes even when everything is switched off.
-
-  IMPORT / EXPORT CHART
-  ---------------------
-  A time-series chart at the bottom of the tab shows your grid import,
-  grid export and battery power over time. The three values are plotted
-  in different colours so you can quickly see how they relate throughout
-  the day.
-
---------------------------------------------------------------------------------
- PV SOLAR TAB  (optional — can be hidden in Settings)
---------------------------------------------------------------------------------
-
-Shows the live power output of your solar panels, broken down per string:
-
-  P1, P2, P3, P4 — individual string power in Watts
-  Green dot       — string is active
-  Grey dot        — string is inactive or not connected
-
-The total output across all strings is shown in the top right.
-If you have multiple batteries with solar support, a grand total is shown
-at the bottom.
-
-This tab is hidden by default. You can enable it in Settings.
-If your device does not support solar monitoring, the tab will show
-an informational message instead of data.
-
---------------------------------------------------------------------------------
- WEATHER & SOLAR FORECAST TAB
---------------------------------------------------------------------------------
-
-Shows a solar energy forecast for today and tomorrow, based on your location
-and the specifications of your PV installation.
-
-The forecast includes:
-  - Expected energy yield in kWh (today and tomorrow)
-  - Expected peak output in Watts and the time it occurs
-  - Sunrise and sunset times
-  - An hourly chart of expected power output throughout the day
-
-To use this tab, you must configure your location and panel details first.
-Click the Settings button (top right of the Weather tab) to open the
-Solar Forecast Settings window.
-
-  Location
-  --------
-  Enter your address, city, or postal code and click the magnifying glass.
-  The app will look up the coordinates automatically.
-
-  Tilt angle (degrees)
-  --------------------
-  The angle at which your panels are mounted.
-    0  = completely flat (e.g. flat roof)
-    90 = completely vertical (e.g. wall-mounted)
-  A typical roof installation is between 30 and 40 degrees.
-
-  Panel direction (azimuth)
-  -------------------------
-  The compass direction your panels face.
-  South (180°) is optimal for locations in the northern hemisphere.
-  Choose the option that best matches your installation.
-
-  Peak power (kWp)
-  ----------------
-  The total installed capacity of your solar panels in kilowatt-peak.
-  This is the maximum power your system can produce under ideal conditions.
-  You can find this value on your inverter documentation or installer report.
-  Example: a system with 10 panels of 400 Wp each = 4.0 kWp.
-
-The forecast updates automatically once every 20 minutes at most, to stay
-within the limits of the free forecast.solar API tier (12 calls per hour).
-When you save new settings, a fresh forecast is fetched immediately.
-
---------------------------------------------------------------------------------
- INFO TAB
---------------------------------------------------------------------------------
-
-Shows technical details about each battery:
-
-  - Device model name
-  - Firmware version
-  - Operating mode
-  - Battery temperature (°C)
-  - Remaining capacity and rated capacity in Wh, with a progress bar
-  - IP address and MAC
-  - WiFi SSID
-
-Click the refresh button (top right) to force a reload of all info data.
-
-================================================================================
- ALARMS
-================================================================================
-
-Marstek Monitor can alert you when something needs your attention. Alarms
-are shown as an on-screen notification and can optionally also send a push
-notification to your phone via the free ntfy app (see below).
-
---------------------------------------------------------------------------------
- AVAILABLE ALARMS
---------------------------------------------------------------------------------
-
-  Battery offline
-  ---------------
-  Triggered when a battery stops responding to the app.
-  This usually means the IP address has changed or the device has lost power.
-  Or possibly that the API is no longer enabled.
-
-  CT disconnected
-  ---------------
-  Triggered when the current transformer (CT clamp) that measures your
-  grid connection is no longer detected by the battery.
-  Without the CT, the battery cannot control grid import and export correctly.
-
-  State of charge too low
-  -----------------------
-  Triggered when the battery level drops below the threshold of 10%.
-  Useful if you want to be warned before the battery is fully depleted.
-
-  Operating mode changed
-  ----------------------
-  Triggered when the operating mode of a battery changes unexpectedly
-  (for example, if it switches from Auto to Standby without you changing it).
-
---------------------------------------------------------------------------------
- CONFIGURING ALARMS
---------------------------------------------------------------------------------
-
-  1. Open Settings by clicking the gear icon in the bottom bar.
-  2. Go to the Alarms section.
-  3. Enable or disable each alarm individually.
-
---------------------------------------------------------------------------------
- PHONE NOTIFICATIONS VIA NTFY
---------------------------------------------------------------------------------
-
-In addition to on-screen alerts, Marstek Monitor can send push notifications
-directly to your phone using ntfy — a free, open-source notification service
-that requires no account.
-
-  HOW TO SET IT UP
-
-  Step 1 — Install the ntfy app on your phone.
-           Available for iOS and Android. Direct link available from the app.
-
-  Step 2 — Copy the topic code.
-           A topic is simply a unique name for your notification channel.
-         
-  Step 3 — Subscribe to your topic in the ntfy app.
-           Open ntfy → tap + → enter your topic code → Subscribe.
-
-  Once configured, any alarm that fires will also send a push notification
-  to all devices subscribed to your topic.
-
-  The ntfy service is free for personal use. Notifications are sent via
-  ntfy.sh servers. No account or login is required.
-
-================================================================================
- SETTINGS
-================================================================================
-
-Open Settings by clicking the gear icon in the bottom bar of the dashboard.
-
-  Launch at login
-  ---------------
-  Start Marstek Monitor automatically when you log in to your Mac.
-  The app runs quietly in the menu bar — it will never open a window
-  or interrupt you at startup.
-
-  Show totals
-  -----------
-  Show the combined battery level and power bar at the bottom of the
-  Batteries tab when you have more than one battery connected.
-
-  Show phase details in Grid Flow
-  --------------------------------
-  Show individual Phase A, B and C power values in the Grid Flow tab.
-  Only useful for three-phase connections.
-
-  Show PV Solar tab
-  -----------------
-  Enable or disable the PV Solar tab in the dashboard.
-  Disable this if your Marstek device does not support solar monitoring.
-
-  Show Weather tab
-  ----------------
-  Enable or disable the Weather & Solar Forecast tab in the dashboard.
-
-  Alarms
-  ------
-  Configure which alarms are active and set the low SOC threshold.
-  Optionally enter an ntfy topic to receive phone notifications.
-  See the Alarms section above for full details.
-
-  Automatically check for updates
-  --------------------------------
-  Check for a new version of Marstek Monitor each time you open the dashboard.
-  If an update is available, a notification window will appear.
-  You can also check manually by clicking "Check for updates."
-
-================================================================================
- TROUBLESHOOTING
-================================================================================
-
-App does not find my battery during network scan:
-  - Make sure the local API is enabled in the Marstek phone app.
-  - Make sure your Mac and battery are on the same network.
-  - Make sure macOS has granted the app local network access:
-    System Settings → Privacy & Security → Local Network
-    → enable Marstek Monitor.
-  - You can also open this screen directly from the Troubleshooting section
-    in the app's Settings.
-
-Battery shows a red dot (offline):
-  - The IP address of the battery is no longer reachable.
-  - Check your router to see if the address has changed.
-  - Click the pencil icon on the battery card to update the IP address.
-  - See the note on static IP addresses above.
-
-Energy meters show no data or reset unexpectedly:
-  - The meters are calculated from your battery's internal counters.
-  - A battery restart or firmware update may reset the counters.
-  - Daily and weekly totals reset automatically at midnight and on Monday.
-
-ntfy notifications are not arriving:
-  - Check that the topic name in Marstek Monitor matches exactly what you
-    subscribed to in the ntfy app (it is case-sensitive).
-  - Make sure your phone has an internet connection and notifications
-    are allowed for the ntfy app in your phone's settings.
-  - Use the test button to check your configration
-
-App does not open or closes immediately:
-  - Make sure you have run the xattr command from the Quick Start section.
-
-Solar forecast shows no data:
-  - Open the Weather tab and click Settings to verify that your location
-    and panel details are configured.
-
-Which Marstek batteries are supported?
-  - Venus A / C
-  - Venus D / E
-  
-  For the Venus E, I have been told that the API on v1 and v2 does not work.
-
-================================================================================
- PRIVACY
-================================================================================
-
-Marstek Monitor runs entirely on your local network.
-It does not collect, store or transmit any personal data.
-
-The only external connections are:
-  - forecast.solar — for the solar forecast, using the GPS coordinates
-    you provided. No account or personal data is required.
-  - ntfy.sh — if you enable phone notifications, alarm messages are sent
-    via the ntfy service using your chosen topic name. No account or
-    personal data is required.
-
-No login or internet connection is required to use the core features.
-
-================================================================================
- SUPPORT
-================================================================================
-
-Questions, feedback or bug reports? Contact the developer:
-
-  sdebruyn@telenet.be
-
-================================================================================
- © 2026 Steven Debruyn — Marstek Monitor is donationware.
- Free to use. If you enjoy it, consider supporting the developer.
-================================================================================
+### Add Your First Battery
+
+1. Click the battery icon in the menu bar to open the dashboard
+2. Click the **+** button in the top right corner
+3. Click **Scan Network** to automatically search for Marstek devices (takes a few seconds)
+4. If a device is found, click it to select it — the name will be filled in automatically
+5. Click **Add**
+
+**Manual entry:** If you prefer to add a device manually, enter the name and IP address directly instead of scanning.
+
+---
+
+## Important: Static IP Addresses
+
+The app connects to your batteries using their local IP address. If your router assigns addresses dynamically (the default), your battery's address may change after a restart or power cut, causing the battery to show as offline.
+
+**We strongly recommend assigning a fixed IP address to each battery in your router settings** (usually called "DHCP reservations" or "Static leases"). If an address does change, you can update it by clicking the pencil icon on the battery card.
+
+---
+
+## Features Overview
+
+### Menu Bar Icon
+
+The battery icon changes colour to reflect the average state of charge across all your batteries:
+
+- 🔴 **Red** — below 35%
+- 🟠 **Orange** — 35% to 60%
+- 🟡 **Yellow** — 60% to 85%
+- 🟢 **Green** — 85% and above
+
+### Dashboard Tabs
+
+#### Batteries
+
+Shows live state of charge, power, and operating mode for each device.
+
+- **Battery card** displays name, IP address, mode, SOC (%), power (W), and online/offline status
+- **Combined totals** (if you have multiple batteries): average SOC, combined power, total capacity
+- **Reorder batteries** by clicking the arrow button (top right) and using the chevron buttons on each card
+
+#### Grid Flow
+
+Real-time energy flow between your solar panels, battery, home, and the electricity grid.
+
+- **Energy flow diagram** — animated arrows show which direction energy is moving
+- **Grid power gauge** — colour-coded display (orange = importing, green = exporting, white = balanced)
+- **Phase detail** (optional) — view individual Phase A, B, C power if you have a three-phase connection
+- **Energy meters** — cumulative import/export for today, this week, and this month
+- **Standby power** — your home's estimated idle consumption when no appliances are running
+- **Import / Export chart** — time-series view of grid and battery power throughout the day
+
+#### PV Solar *(optional; hidden by default)*
+
+Shows live solar output broken down per string (P1, P2, P3, P4).
+
+- Green dot = string is active
+- Grey dot = string is inactive or not connected
+- Total output shown in the top right
+
+Enable this tab in Settings if your Marstek device supports solar monitoring.
+
+#### Weather & Solar Forecast
+
+A solar energy forecast for today and tomorrow, including:
+- Expected energy yield (kWh)
+- Expected peak output (W) and time
+- Sunrise and sunset times
+- Hourly power output chart
+
+**To use this feature:**
+
+1. Click the Settings button in the Weather tab
+2. Enter your location (address, city, or postal code) — click the 🔍 to auto-lookup coordinates
+3. Set your solar panel details:
+   - **Tilt angle** (degrees): 0 = flat roof, 90 = vertical; typical roof ~30–40°
+   - **Panel direction** (azimuth): South (180°) is optimal for northern hemisphere
+   - **Peak power (kWp)**: Total installed capacity of your system (check your inverter or installer report)
+
+The forecast updates automatically once every 20 minutes (free API tier limit).
+
+#### Info
+
+Technical details about each battery:
+
+- Device model name
+- Firmware version
+- Operating mode
+- Battery temperature (°C or °F, depending on your settings)
+- Capacity (remaining and rated)
+- IP address and MAC
+- WiFi SSID
+
+Click the refresh button (top right) to force a reload.
+
+---
+
+## Web Dashboard
+
+Marstek Monitor can serve a live web dashboard accessible from any device on your home network (phone, tablet, laptop, etc.). Perfect for viewing your battery status from the couch or another room.
+
+### Enable the Web Dashboard
+
+1. Open **Settings** (gear icon in the bottom bar)
+2. Scroll to **Web Dashboard**
+3. Toggle **Enable Web Dashboard** to **On**
+4. Note the **recommended URL** — it uses your Mac's mDNS hostname, so it survives DHCP lease changes
+5. Open the URL in a browser on any device on your home network
+
+### Access the Web Dashboard
+
+**Default:** The web dashboard is PIN-protected to prevent unauthorized access from guests on your home network. A randomly generated 4-digit PIN is set automatically (visible in Settings).
+
+**To change the PIN:** Enter a new 4-digit code in Settings.
+
+**If you're the only person at home and don't want a PIN:** Set it to `0000` to disable PIN protection.
+
+### Web Dashboard Features
+
+The web dashboard includes the same live data as the macOS app:
+
+- **Batteries tab** — live SOC, power, and mode per device
+- **Grid Flow tab** — energy flow diagram, power gauge, and energy meters
+- **PV Solar tab** — (if enabled) live string output
+- **Weather tab** — solar forecast
+- **Settings tab** — toggle visible tabs, alarms, enable phone notifications, configure ntfy topic, and manage web dashboard PIN
+
+**Important:** The web dashboard is read-only for data viewing. Some reversible settings (alarms, toggles, ntfy topic) can be changed via the Settings tab, but destructive actions like "Reset all data" or "Force Rescan" remain Mac-only.
+
+### Progressive Web App (PWA)
+
+Add the web dashboard to your home screen on iOS or Android for quick access:
+
+- **iOS:** Open the page in Safari, tap Share, and tap **Add to Home Screen**
+- **Android:** Open the page in Chrome, tap the menu (⋮), and tap **Install app**
+
+---
+
+## Alarms & Notifications
+
+Marstek Monitor can alert you when something needs attention.
+
+### Available Alarms
+
+| Alarm | Triggered When |
+|-------|---|
+| **Battery offline** | A battery stops responding (IP changed, lost power, API disabled) |
+| **CT disconnected** | Current transformer (CT clamp) measuring your grid connection is no longer detected |
+| **State of charge too low** | Battery level drops below the threshold (default 10%) |
+| **Operating mode changed** | Mode switches unexpectedly (e.g., Auto → Standby without you changing it) |
+| **Battery temperature high** | Battery temperature exceeds your configured threshold (default 45°C) |
+
+### Configure Alarms
+
+1. Open **Settings** (gear icon)
+2. Go to **Alarms**
+3. Enable or disable each alarm individually
+4. Adjust thresholds (e.g., low SOC threshold, high temperature threshold)
+5. Toggle **Alarm sound** to hear an audio alert when an alarm fires
+
+### Phone Notifications via ntfy
+
+In addition to on-screen alerts, you can receive push notifications on your phone using **ntfy** — a free, open-source notification service.
+
+#### Set Up ntfy Notifications
+
+1. Install the **ntfy app** on your phone (iOS or Android — link available in the Marstek Monitor Settings)
+2. Copy the **ntfy topic** from Marstek Monitor's Settings
+3. Open the ntfy app on your phone
+4. Tap **+** and enter your topic code
+5. Tap **Subscribe**
+
+Once configured, any alarm will send a push notification to your phone.
+
+**Test your setup:** Click the **Test ntfy** button in Settings to verify everything is working.
+
+**Note:** ntfy topics are public by design. Use a random, non-identifying topic name.
+
+---
+
+## Settings
+
+Open **Settings** by clicking the gear icon in the bottom bar.
+
+### Display & Preferences
+
+- **Launch at login** — Start Marstek Monitor automatically when you log in (runs quietly in the menu bar)
+- **Temperature units** — Toggle between Celsius and Fahrenheit
+- **Show totals** — Display the combined battery level bar when you have multiple batteries
+
+### Tab Visibility
+
+- **Show PV Solar tab** — Enable or disable the solar string output tab
+- **Show Weather tab** — Enable or disable the forecast tab
+
+### Grid Flow Details
+
+- **Show phase details in Grid Flow** — View Phase A, B, and C power separately (three-phase connections only)
+
+### Monitoring
+
+- **Show SOC sparkline** — Display a small historical chart of battery charge over time
+- **Auto-check for updates** — Check for new app versions when you open the dashboard
+
+### Alarms
+
+- **Enable alarms** — Turn alarm notifications on or off
+- **Alarm sound** — Play an audio alert when an alarm triggers
+- **Configure thresholds** — Set low SOC limit, high temperature limit
+- **Enable phone notifications** — Send push alerts via ntfy
+- **ntfy topic** — Your unique topic code for phone notifications
+- **Test ntfy** — Send a test notification to verify your setup
+
+### Web Dashboard
+
+- **Enable Web Dashboard** — Serve a live dashboard accessible from other devices on your home network
+- **Web Dashboard port** — (default 8324) Change if needed for network reasons
+- **Web Dashboard PIN** — 4-digit code protecting the web dashboard (set to `0000` to disable)
+- **Recommended URL** — Copy-paste link using your Mac's mDNS hostname (survives DHCP changes)
+
+---
+
+## Temperature Units
+
+Marstek Monitor supports both Celsius and Fahrenheit:
+
+- All temperatures displayed in the app (battery temperature, weather, etc.) respect your chosen unit
+- The web dashboard inherits this setting from the macOS app
+- Change units anytime in Settings — the change applies immediately
+
+---
+
+## Troubleshooting
+
+### App does not find my battery during network scan
+
+- **Local API:** Make sure it's enabled in the Marstek phone app (Settings → Local API)
+- **Network:** Ensure your Mac and battery are on the same network
+- **Permissions:** Check System Settings → Privacy & Security → Local Network, and enable Marstek Monitor
+  - (You can open this directly from Settings → Troubleshooting)
+
+### Battery shows a red dot (offline)
+
+- The battery's IP address is no longer reachable
+- Check your router to see if the address changed
+- Click the pencil icon on the battery card to update the IP address
+- Assign a static IP address to the battery in your router to prevent future changes
+
+### Energy meters show no data or reset unexpectedly
+
+- Meters are calculated from the battery's internal counters
+- A battery restart or firmware update may reset these counters
+- Daily totals reset at midnight; weekly totals reset on Monday
+
+### Web dashboard is not accessible from my phone
+
+- Verify the phone is on the same home network as your Mac
+- Copy the recommended URL from Settings (uses mDNS hostname, survives DHCP)
+- If using a custom IP address instead, the address may have changed — assign your Mac a static IP
+- Check your Mac's firewall — add a rule to allow the web dashboard port if needed
+
+### ntfy notifications are not arriving
+
+- Check the topic name in Marstek Monitor matches exactly what you subscribed to in ntfy (case-sensitive)
+- Verify your phone has an internet connection and notifications are allowed for the ntfy app
+- Use the **Test ntfy** button in Settings to verify your configuration
+
+### Solar forecast shows no data
+
+- Open the Weather tab and click Settings
+- Verify that your location and panel details are configured correctly
+
+### Which Marstek batteries are supported?
+
+- Venus A / C
+- Venus D / E (Note: Local API v1 and v2 have known issues; ensure your firmware is up to date)
+
+---
+
+## Privacy
+
+Marstek Monitor respects your privacy:
+
+- **Local network only** — All communication with your batteries happens on your home network; no data is sent to external servers
+- **No personal data collection** — No user accounts, no analytics, no advertising SDKs
+- **Local storage only** — Your settings, battery configurations, and preferences are stored only on your Mac
+- **Third-party features** — A few features send limited data to optional third-party services:
+  - **Open-Meteo** — Your coordinates (for weather forecast)
+  - **Forecast.Solar** — Your coordinates, panel orientation, and system size (for solar forecast)
+  - **ntfy.sh** — Your alert message and topic name (only if you enable phone notifications)
+  - **GitHub** — Anonymous request to fetch the in-app manual
+
+For full details, see the **Privacy Policy** accessible in the app's menu.
+
+---
+
+## Support
+
+Questions, feedback, or issues? Contact the developer:
+
+**Email:** MarstekMonitor@telenet.be
+
+---
+
+**© 2026 Steven Debruyn**
+
+Marstek Monitor is available on the Mac App Store for macOS 14 (Sonoma) or later.
