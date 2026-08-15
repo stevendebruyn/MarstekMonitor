@@ -93,8 +93,8 @@ If this policy changes, we will update the "Last updated" date at the top of thi
 If you have any questions about this Privacy Policy or how MarstekMonitor handles data, contact the developer:
 
 Email: MarstekMonitor@telenet.be
-© 2026 Steven Debruyn
 
+© 2026 Steven Debruyn
 Marstek Monitor is available on the Mac App Store for macOS 14 (Sonoma) or later.
 
 ---
