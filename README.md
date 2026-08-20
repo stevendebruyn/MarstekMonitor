@@ -294,8 +294,7 @@ Marstek Monitor supports both Celsius and Fahrenheit:
 ### Which Marstek batteries are supported?
 
 - Venus A / C
-- Venus D / E (Note: Local API v1 and v2 have known issues; ensure your firmware is up to date)
-
+- Venus D / E (Note: Local API v1 and v2 have known issues and are not supported)
 ---
 
 ## Privacy
