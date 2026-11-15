@@ -13,21 +13,24 @@
 Before the app can connect to your batteries, you must enable the local API on each device:
 
 1. Open the **Marstek app** on your phone
-2. Go to **Settings**
-3. Enable the **local API** option
-4. Leave the port at the default value of **30000**
+2. Select the battery
+3. Tap the **settings** icon
+4. Enable the **Local API** option
+5. Leave the port at the default value of **30000**
 
 You only need to do this once per battery.
+
+> **Venus E v1 and v2 systems do not support the Local API** and cannot be monitored by Marstek Monitor.
 
 ### Add Your First Battery
 
 1. Click the battery icon in the menu bar to open the dashboard
 2. Click the **+** button in the top right corner
-3. Click **Scan Network** to automatically search for Marstek devices (takes a few seconds)
-4. If a device is found, click it to select it — the name will be filled in automatically
-5. Click **Add**
+3. The app automatically scans your network for Marstek devices (takes a few seconds). Click **Scan Again** to rescan
+4. Every battery that is found is listed. Give each one a name of your choice and untick any you do not want to monitor. Batteries you already added are marked *already added*
+5. Click **Add N Devices** to add all selected batteries in one go
 
-**Manual entry:** If you prefer to add a device manually, enter the name and IP address directly instead of scanning.
+**Manual entry:** If you prefer to add a device manually, open **Add manually** and enter the name and IP address directly instead of scanning.
 
 ---
 
@@ -49,6 +52,11 @@ The battery icon changes colour to reflect the average state of charge across al
 - 🟠 **Orange** — 35% to 60%
 - 🟡 **Yellow** — 60% to 85%
 - 🟢 **Green** — 85% and above
+
+On each battery card, the bolt symbol shows what the battery is doing:
+
+- ⚡➜ **Discharging** — the battery is delivering power to your home (bolt with an arrow to the right)
+- ⚡⬅ **Charging** — the battery is storing power (bolt with an arrow to the left)
 
 ### Dashboard Tabs
 
@@ -166,17 +174,17 @@ Marstek Monitor can alert you when something needs attention.
 | Alarm | Triggered When |
 |-------|---|
 | **Battery offline** | A battery stops responding (IP changed, lost power, API disabled) |
-| **CT disconnected** | Current transformer (CT clamp) measuring your grid connection is no longer detected |
-| **State of charge too low** | Battery level drops below the threshold (default 10%) |
+| **CT disconnected** | The current transformer (CT clamp) measuring your grid connection is no longer detected. This is one single alarm for your whole system and it is not repeated while the CT stays disconnected |
+| **State of charge too low** | Battery level drops below the threshold you set (default 10%) |
 | **Operating mode changed** | Mode switches unexpectedly (e.g., Auto → Standby without you changing it) |
-| **Battery temperature high** | Battery temperature exceeds your configured threshold (default 45°C) |
+| **Battery temperature** | Battery temperature goes above the maximum (default 50°C) or below the minimum (default -5°C) you configured |
 
 ### Configure Alarms
 
 1. Open **Settings** (gear icon)
 2. Go to **Alarms**
 3. Enable or disable each alarm individually
-4. Adjust thresholds (e.g., low SOC threshold, high temperature threshold)
+4. Adjust thresholds (low SOC threshold, minimum and maximum battery temperature)
 5. Toggle **Alarm sound** to hear an audio alert when an alarm fires
 
 ### Phone Notifications via ntfy
@@ -221,13 +229,12 @@ Open **Settings** by clicking the gear icon in the bottom bar.
 ### Monitoring
 
 - **Show SOC sparkline** — Display a small historical chart of battery charge over time
-- **Auto-check for updates** — Check for new app versions when you open the dashboard
 
 ### Alarms
 
 - **Enable alarms** — Turn alarm notifications on or off
 - **Alarm sound** — Play an audio alert when an alarm triggers
-- **Configure thresholds** — Set low SOC limit, high temperature limit
+- **Configure thresholds** — Set the low SOC limit and the minimum and maximum battery temperature
 - **Enable phone notifications** — Send push alerts via ntfy
 - **ntfy topic** — Your unique topic code for phone notifications
 - **Test ntfy** — Send a test notification to verify your setup
@@ -255,14 +262,16 @@ Marstek Monitor supports both Celsius and Fahrenheit:
 
 ### App does not find my battery during network scan
 
-- **Local API:** Make sure it's enabled in the Marstek phone app (Settings → Local API)
+- **Local API:** Make sure it's enabled for each battery in the Marstek phone app (select the battery, tap the settings icon and enable Local API)
+- **Supported models:** Venus E v1 and v2 systems do not support the Local API and cannot be monitored
 - **Network:** Ensure your Mac and battery are on the same network
 - **Permissions:** Check System Settings → Privacy & Security → Local Network, and enable Marstek Monitor
   - (You can open this directly from Settings → Troubleshooting)
 
 ### Battery shows a red dot (offline)
 
-- The battery's IP address is no longer reachable
+- Right after the app starts, a battery briefly shows a red dot until its first data has arrived. With several batteries this can take a few seconds per battery
+- If the dot stays red, the battery's IP address is no longer reachable
 - Check your router to see if the address changed
 - Click the pencil icon on the battery card to update the IP address
 - Assign a static IP address to the battery in your router to prevent future changes
@@ -294,7 +303,9 @@ Marstek Monitor supports both Celsius and Fahrenheit:
 ### Which Marstek batteries are supported?
 
 - Venus A / C
-- Venus D / E (Note: Local API v1 and v2 have known issues and are not supported)
+- Venus D / E 
+(Note: Venus E v1 and v2 are not supported)
+
 ---
 
 ## Privacy
@@ -308,7 +319,7 @@ Marstek Monitor respects your privacy:
   - **Open-Meteo** — Your coordinates (for weather forecast)
   - **Forecast.Solar** — Your coordinates, panel orientation, and system size (for solar forecast)
   - **ntfy.sh** — Your alert message and topic name (only if you enable phone notifications)
-  - **GitHub** — Anonymous request to fetch the in-app manual
+  - **GitHub** — Anonymous request to fetch the in-app manual and privacy policy
 
 For full details, see the **Privacy Policy** accessible in the app's menu.
 
