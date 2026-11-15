@@ -1,6 +1,6 @@
 # Privacy Policy for MarstekMonitor
 
-**Last updated: August 15, 2026**
+**Last updated: November 15, 2026**
 
 This Privacy Policy describes how MarstekMonitor ("the app", "we", "our") handles information when you use the app. MarstekMonitor is developed by Steven Debruyn ("the developer") as an independent, single-developer project.
 
@@ -8,13 +8,13 @@ We wrote this policy in plain language on purpose. If anything is unclear, conta
 
 ---
 
-## Summary
+## Summary (TL;DR)
 
 - MarstekMonitor does **not** create user accounts, does **not** use analytics or advertising SDKs, does **not** track you across apps or websites, and does **not** sell or share your data with third parties for advertising purposes.
 - All of your device settings (battery IP addresses, dashboard preferences, etc.) are stored **locally on your Mac only**, using Apple's standard `UserDefaults` storage. We never receive a copy of this data.
 - The app talks directly, over your local network, to the Marstek battery devices you configure. This traffic never leaves your home network.
 - A small number of specific features send limited, non-identifying data to third-party services in order to work (see the [table below](#data-shared-with-third-party-services)). Each of these is described in detail, including what is sent and why.
-- MarstekMonitor is purchased once through the Mac App Store. Payment is processed entirely by Apple; we never receive or store your payment details.
+- MarstekMonitor is a paid app. Your purchase is processed entirely by Apple through the App Store; we never receive or store your payment details.
 
 ---
 
@@ -23,10 +23,9 @@ We wrote this policy in plain language on purpose. If anything is unclear, conta
 The following information is stored **only on your own Mac**, in the app's local application storage (`UserDefaults`) and/or your local file system. It is never transmitted to the developer, and the developer has no server that receives it:
 
 - Configuration of the Marstek battery devices you add (name, local IP address, port)
-- Your dashboard, notification, and display preferences (e.g. selected tab, alarm thresholds, web dashboard port and PIN)
+- Your dashboard, notification, and display preferences (e.g. selected tab, alarm thresholds, web dashboard port)
 - The geographic coordinates you enter for solar production forecasting (latitude/longitude, panel orientation and capacity), if you use that feature
 - Your optional [ntfy.sh](https://ntfy.sh) topic name, if you set one up for alerts
-- Whether you've dismissed or skipped a particular version notice
 
 None of this data is linked to your identity, none of it is used for tracking, and none of it is collected by the developer.
 
@@ -37,7 +36,6 @@ MarstekMonitor communicates directly with Marstek battery devices on your home n
 - Operate entirely within your local network
 - Never send your battery data to the developer or to any external server
 - Require macOS's Local Network permission, which the app will ask you to grant
-- The web dashboard uses a PIN-protected interface (configurable in Settings) to prevent casual access from guests on your network
 
 ## Data Shared with Third-Party Services
 
@@ -48,7 +46,7 @@ To provide certain features, MarstekMonitor sends a limited amount of data direc
 | [Open-Meteo](https://open-meteo.com) | The geographic coordinates you configure | To display a local weather forecast | No — Open-Meteo does not require or receive an account identifier from this app |
 | [Forecast.Solar](https://forecast.solar) | The geographic coordinates, panel orientation, and system size you configure | To estimate your solar production forecast | No |
 | [ntfy.sh](https://ntfy.sh) | The alert message and the topic name you chose | Only if you enable this optional feature, to deliver push-style alerts to your phone or other devices | No, unless you chose an identifiable topic name yourself — see the note below |
-| [GitHub](https://github.com) (raw.githubusercontent.com) | Nothing beyond a standard, anonymous web request | To fetch the app's user manual for display in-app and on the web dashboard | No |
+| [GitHub](https://github.com) (raw.githubusercontent.com) | Nothing beyond a standard, anonymous web request | To fetch the app's user manual content for display in-app | No |
 | Apple (App Store) | Your purchase transaction | To process your one-time payment for the app | Handled entirely by Apple, under Apple's own privacy policy |
 
 **A note on ntfy.sh:** ntfy.sh topics are public by design — anyone who knows or guesses your topic name can subscribe to it. Choose a random, non-identifying topic name, and avoid including personal information in it. This is a property of the ntfy.sh service itself, not something MarstekMonitor controls.
@@ -82,8 +80,6 @@ The developer is based in Belgium (EU). Because MarstekMonitor does not collect 
 
 Because MarstekMonitor does not operate any backend servers or databases containing your personal data, there is no central store of your information that could be affected by a data breach on our end. Communication with third-party services listed above uses standard HTTPS encryption where applicable.
 
-The local web dashboard includes PIN-based protection (configurable in Settings) to prevent unauthorized access from casual network visitors.
-
 ## Changes to This Policy
 
 If this policy changes, we will update the "Last updated" date at the top of this document and, for material changes, note this in the app's release notes. We recommend checking this page occasionally if you have privacy concerns.
@@ -92,12 +88,9 @@ If this policy changes, we will update the "Last updated" date at the top of thi
 
 If you have any questions about this Privacy Policy or how MarstekMonitor handles data, contact the developer:
 
+**Steven Debruyn**
 Email: MarstekMonitor@telenet.be
-
-© 2026 Steven Debruyn
-
-Marstek Monitor is available on the Mac App Store for macOS 14 (Sonoma) or later.
 
 ---
 
-*This document is also available in the app and published at: [https://github.com/stevendebruyn/marstekmonitor/blob/main/PRIVACY_POLICY.md]*
+*This document is also published at: [https://github.com/redneckeyeball/marstek-monitor/blob/main/PRIVACY_POLICY.md]*
