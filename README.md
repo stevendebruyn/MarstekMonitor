@@ -302,9 +302,7 @@ Marstek Monitor supports both Celsius and Fahrenheit:
 
 ### Which Marstek batteries are supported?
 
-- Venus A / C
-- Venus D / E 
-(Note: Venus E v1 and v2 are not supported)
+All, except Venus E v1 and v2
 
 ---
 
@@ -321,7 +319,8 @@ Marstek Monitor respects your privacy:
   - **ntfy.sh** — Your alert message and topic name (only if you enable phone notifications)
   - **GitHub** — Anonymous request to fetch the in-app manual and privacy policy
 
-For full details, see the **Privacy Policy** accessible in the app's menu.
+For full details, see the **Privacy Policy**
+[https://github.com/stevendebruyn/marstekmonitor/blob/main/PRIVACY_POLICY.md](https://github.com/stevendebruyn/marstekmonitor/blob/main/PRIVACY_POLICY.md)
 
 ---
 
@@ -333,6 +332,6 @@ Questions, feedback, or issues? Contact the developer:
 
 ---
 
-**© 2026 Steven Debruyn**
+**© 2027 Steven Debruyn**
 
 Marstek Monitor is available on the Mac App Store for macOS 14 (Sonoma) or later.
